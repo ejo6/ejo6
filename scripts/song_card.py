@@ -91,20 +91,63 @@ def fit_text(text: str, max_w: float, size: float, min_size: float):
 
     while width(text, size) > max_w and size > min_size:
         size -= 1
-    while width(text, size) > max_w and len(text) > 1:
-        text = text[:-1].rstrip()
-        if width(text + "…", size) <= max_w:
-            text += "…"
-            break
+    if width(text, size) > max_w:
+        while len(text) > 1 and width(text + "…", size) > max_w:
+            text = text[:-1].rstrip()
+        text += "…"
     return text, size
+
+
+def wrap_title(text: str, max_w: float, size: float = 22, wrap_size: float = 18, min_size: float = 15):
+    """Return (lines, font_size). One line if it fits; otherwise wrap onto at most two lines.
+
+    A wrapped title uses a slightly smaller font (<= wrap_size) so both lines fit the card.
+    The second line is truncated with an ellipsis only if it still overflows at min_size.
+    """
+    def width(t, s):
+        return len(t) * s * 0.56
+
+    if width(text, size) <= max_w:
+        return [text], size
+
+    words = text.split()
+    for s in range(int(wrap_size), int(min_size) - 1, -1):
+        first = ""
+        for i, w in enumerate(words):
+            candidate = f"{first} {w}".strip()
+            if width(candidate, s) > max_w:
+                break
+            first = candidate
+        else:
+            return [text], s  # whole title fits on one line at this size
+        if not first:  # first word alone is too wide at this size
+            continue
+        rest = " ".join(words[i:])
+        if width(rest, s) <= max_w:
+            return [first, rest], s
+        if s == min_size:
+            rest, s = fit_text(rest, max_w, s, s)
+            return [first, rest], s
+
+    # Unbreakable (e.g. one very long word): fall back to a single shrunk/truncated line.
+    line, s = fit_text(text, max_w, size, min_size)
+    return [line], s
 
 
 def build_svg(track: dict, cover: bytes, aspect: float, progress: float) -> str:
     cover_w = round(max(80, min(COVER_H, COVER_H * aspect)))
     text_x = PAD + cover_w + 20
     text_w = CARD_W - text_x - PAD
-    title, title_size = fit_text(track["title"], text_w, 22, 15)
+    title_lines, title_size = wrap_title(track["title"], text_w)
     artist, artist_size = fit_text(track["artist"], text_w, 14, 11)
+    if len(title_lines) == 1:
+        label_y, title_ys, artist_y = 42, [72], 94
+    else:
+        label_y, title_ys, artist_y = 33, [55, 55 + round(title_size * 1.15)], 96
+    title_svg = "\n".join(
+        f'    <text x="{text_x}" y="{y}" fill="#ffffff" font-size="{title_size}" font-weight="700">{html.escape(line, quote=True)}</text>'
+        for line, y in zip(title_lines, title_ys)
+    )
     bar_w = text_w
     fill_w = round(bar_w * progress)
     b64 = base64.b64encode(cover).decode()
@@ -122,9 +165,9 @@ def build_svg(track: dict, cover: bytes, aspect: float, progress: float) -> str:
   <rect x="0.5" y="0.5" width="{CARD_W - 1}" height="{CARD_H - 1}" rx="13.5" fill="none" stroke="#2a2a2a"/>
   <image x="{PAD}" y="{PAD}" width="{cover_w}" height="{COVER_H}" clip-path="url(#cover)" preserveAspectRatio="xMidYMid slice" xlink:href="data:image/jpeg;base64,{b64}"/>
   <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="{text_x}" y="42" fill="#1db954" font-size="11" font-weight="700" letter-spacing="1.5">SONG OF THE WEEK</text>
-    <text x="{text_x}" y="72" fill="#ffffff" font-size="{title_size}" font-weight="700">{esc(title)}</text>
-    <text x="{text_x}" y="94" fill="#b3b3b3" font-size="{artist_size}">{esc(artist)}</text>
+    <text x="{text_x}" y="{label_y}" fill="#1db954" font-size="11" font-weight="700" letter-spacing="1.5">SONG OF THE WEEK</text>
+{title_svg}
+    <text x="{text_x}" y="{artist_y}" fill="#b3b3b3" font-size="{artist_size}">{esc(artist)}</text>
   </g>
   <rect x="{text_x}" y="108" width="{bar_w}" height="4" rx="2" fill="#404040"/>
   <rect x="{text_x}" y="108" width="{fill_w}" height="4" rx="2" fill="#1db954"/>
