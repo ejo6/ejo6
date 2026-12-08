@@ -8,7 +8,7 @@ CS student at **Western University** (Honours BSc, Software Engineering minor) w
 ## What I'm up to:
 - **Currently working on:** Locado, Market Risk Analytics Project
 - **Currently learning:** As much algorithm design as I can
-- **Open to:** hackathons, projects, internships, research
+- **Open to:** hackathons, projects, F2027 internships, research
 
 ## What I'm into:
 - Backend development
