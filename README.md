@@ -3,10 +3,10 @@
 CS student at **Western University** (Honours BSc, Software Engineering minor) who likes building software that's actually useful, and hopefully niche :)
 
 ## Song of the Week:
-[![A Thousand Trees - Stereophonics](assets/song-of-the-week-3.svg)](https://open.spotify.com/track/3CmHvyZQQAGkKkTjTBFWN6)
+[![A Thousand Trees - Stereophonics](assets/song-of-the-week-4.svg)](https://open.spotify.com/track/4nFNJmjfgBF7jwv2oBC45b?si=c619c8f8997a457e)
 
 ## What I'm up to:
-- **Currently working on:** Locado, Market Risk Analytics Project
+- **Currently working on:** Studying for exams, Locado, Market Risk Analytics oroject
 - **Currently learning:** As much algorithm design as I can
 - **Open to:** hackathons, projects, F2027 internships, research
 
