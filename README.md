@@ -3,7 +3,7 @@
 CS student at **Western University** (Honours BSc, Software Engineering minor) who likes building software that's actually useful, and hopefully niche :)
 
 ## Song of the Week:
-[![A Thousand Trees - Stereophonics](assets/song-of-the-week-5.svg)](https://open.spotify.com/track/1SV1fxF65n9NhRHp3KlBuu?si=ffffe67a94164571)
+[![Lavendar Buds - El Michels Affair](assets/song-of-the-week-6.svg)](https://open.spotify.com/track/3755f0ihUO09qh3dg7AH5A?si=64f4e822bd754484)
 
 ## What I'm up to:
 - **Currently working on:** Studying for exams, Locado, Market Risk Analytics oroject
